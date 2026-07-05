@@ -6,9 +6,9 @@ Citizens report problems (potholes, water leaks, streetlights, garbage, drainage
 
 ---
 
-## 🚀 Live Demo — Quick Start for Judges
+## 🚀 Live Demo
 
-Open the deployed app (or run locally, see below) and sign in with any demo account:
+Sign in with any demo account:
 
 | Role | Email | Password |
 |---|---|---|
@@ -17,15 +17,17 @@ Open the deployed app (or run locally, see below) and sign in with any demo acco
 | 🛡️ Moderator | `moderator.civicconnect2026@gmail.com` | `CivicDemo@2026` |
 | 👤 Citizen | `citizen.civicconnect2026@gmail.com` | `CivicDemo@2026` |
 
-The map comes pre-seeded with **12 realistic issues across Hyderabad** (potholes, floods, power cuts…) in varied lifecycle states.
+The map comes pre-seeded with realistic civic issues across Hyderabad in varied lifecycle states.
 
-### 3-Minute Demo Script
+## ✨ Features
 
-1. **Public map (no login)** — open `/`. Colored dots = issues by severity (green→red). Clusters expand on click. Click a dot for details.
-2. **Citizen flow** — sign in as *Citizen* → **+ Report Issue** → click anywhere on the map → type a title → hit **✨ Auto-fill with AI** (Gemini picks category & severity) → attach photos → Submit. New pin appears instantly. Open any issue → **▲ Support** to upvote.
-3. **Official flow** — sign in as *Official* → **Queue** tab. Issues sorted by severity. One-click advance: `reported → under review → assigned → in progress → resolved`.
-4. **Moderator flow** — sign in as *Moderator* → **Moderate** tab. Hide/unhide inappropriate reports.
-5. **Admin flow** — sign in as *Admin* → **Admin** tab (user stats, role management via dropdown) and **Analytics** tab (KPIs, status & category breakdowns).
+- **Interactive city map** — severity-colored markers with clustering, powered by MapLibre GL + OpenStreetMap
+- **One-tap issue reporting** — pin a location on the map, add photos, pick category & severity
+- **AI-assisted triage** — Gemini 2.5 Flash suggests the right category and severity from the description
+- **Community support (upvoting)** — surface the issues that matter most to residents
+- **Anonymous reporting** — identity masked at the database layer
+- **Complete issue lifecycle** — `reported → under review → assigned → in progress → resolved → closed`, with a full audit trail
+- **Role-based dashboards** — department queue for officials, moderation tools, admin user/role management, city-wide analytics
 
 ---
 
