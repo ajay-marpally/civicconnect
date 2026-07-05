@@ -14,22 +14,31 @@ export interface Profile {
   reputation_points: number;
 }
 
-export function useSession(): Session | null {
-  const [session, setSession] = useState<Session | null>(null);
+// undefined = still loading, null = signed out, Session = signed in
+export function useSession(): Session | null | undefined {
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    supabase.auth.getSession().then(({ data }) => setSession(data.session ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s ?? null));
     return () => sub.subscription.unsubscribe();
   }, []);
+
   return session;
 }
 
-export function useProfile(user: User | null): Profile | null {
+export function useProfile(user: User | null | undefined): Profile | null {
   const [profile, setProfile] = useState<Profile | null>(null);
+
   useEffect(() => {
     if (!user) { setProfile(null); return; }
-    supabase.from("profiles").select("*").eq("id", user.id).maybeSingle()
+    supabase
+      .from("profiles")
+      .select("*")
+      .eq("id", user.id)
+      .maybeSingle()
       .then(({ data }) => setProfile(data as Profile | null));
   }, [user?.id]);
+
   return profile;
 }

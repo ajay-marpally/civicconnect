@@ -13,7 +13,7 @@ max_rows = 1000
 [db]
 port = 54322
 shadow_port = 54320
-major_version = 16
+major_version = 17
 
 [studio]
 enabled = true
@@ -39,10 +39,11 @@ double_confirm_changes = true
 enable_confirmations = false
 
 [auth.external.google]
-enabled = true
-client_id = "env(GOOGLE_OAUTH_CLIENT_ID)"
-secret = "env(GOOGLE_OAUTH_CLIENT_SECRET)"
+enabled = false
+client_id = ""
+secret = ""
 redirect_uri = "http://localhost:54321/auth/v1/callback"
+# Set enabled = true and fill client_id/secret after getting Google OAuth creds.
 
 [edge_runtime]
 enabled = true
@@ -56,4 +57,4 @@ verify_jwt = true
 verify_jwt = true
 
 [functions.send_fcm]
-verify_jwt = false  # invoked from db triggers via pg_net
+verify_jwt = false
