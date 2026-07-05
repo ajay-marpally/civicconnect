@@ -1,0 +1,44 @@
+# Local dev stack for CivicConnect.
+# Supabase itself is run via the Supabase CLI (`supabase start`), which brings up
+# postgres, kong, gotrue, storage, realtime, etc. on ports 54321/54322/54323.
+# This compose file adds the *extra* services CivicConnect needs on top of that:
+# Ollama (Gemma 3 4B), the SigLIP embedding sidecar, and Redis (rate limits + job queue).
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: cc_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+      - ./ai/ollama:/modelfiles:ro
+    # After first `docker compose up`:
+    #   docker compose exec ollama ollama pull gemma3:4b
+    #   docker compose exec ollama ollama create civic-gemma -f /modelfiles/Modelfile
+    restart: unless-stopped
+
+  siglip:
+    build:
+      context: ./ai/siglip_sidecar
+      dockerfile: Dockerfile
+    container_name: cc_siglip
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_NAME: google/siglip-base-patch16-224
+      HF_HOME: /models
+    volumes:
+      - siglip_models:/models
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: cc_redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+  siglip_models:
